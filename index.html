@@ -3,57 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой магазин</title>
+    <title>Цифровой магазин</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <div class="app">
+        <header class="header">
+            <p class="eyebrow">Digital Store</p>
+            <h1>Каталог</h1>
+        </header>
 
-    <h1>🛍️ Мой магазин</h1>
-    <p>Выбери товар:</p>
+        <div id="products" class="products"></div>
 
-    <div class="products">
-
-        <div class="product">
-            <h2>Мур</h2>
-            <p>3900 сом</p>
-            <button class="buy-btn" data-name="Мур" data-price="3900">
-                Купить
-            </button>
-        </div>
-
-        <div class="product">
-            <h2>Гав</h2>
-            <p>3200 сом</p>
-            <button class="buy-btn" data-name="Гав" data-price="3200">
-                Купить
-            </button>
-        </div>
-
-        <div class="product">
-            <h2>Кря</h2>
-            <p>4100 сом</p>
-            <button class="buy-btn" data-name="Кря" data-price="4100">
-                Купить
-            </button>
-        </div>
-
-    </div>
-
-    <div class="cart">
-        <h3>Корзина</h3>
-        <ul id="cart-items">
-            <li class="empty-cart">Корзина пуста</li>
-        </ul>
-        <p id="cart-total">Итого: 0 сом</p>
-
-        <div class="cart-actions">
-            <button id="clear-cart-btn" class="secondary-btn">Очистить корзину</button>
-            <button id="checkout-btn">Оформить заказ</button>
+        <div class="cart">
+            <h3>Корзина</h3>
+            <ul id="cart-items">
+                <li>Корзина пуста</li>
+            </ul>
+            <div class="total-row">
+                <span>Итого</span>
+                <strong id="total">$0</strong>
+            </div>
+            <button id="checkout" class="checkout-btn">Оформить</button>
         </div>
     </div>
 
     <script src="app.js"></script>
-
 </body>
 </html>

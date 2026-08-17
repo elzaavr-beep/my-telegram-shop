@@ -1,124 +1,85 @@
+const products = [
+    { id: 1, name: 'Гав', price: 35, desc: 'Цифровой товар' },
+    { id: 2, name: 'Кря', price: 40, desc: 'Цифровой товар' },
+    { id: 3, name: 'Мяу', price: 60, desc: 'Цифровой товар' }
+];
+
 const cart = [];
 
-function addToCart(productName, price) {
-    cart.push({ name: productName, price });
-    renderCart();
-}
+const productsEl = document.getElementById('products');
+const cartItemsEl = document.getElementById('cart-items');
+const totalEl = document.getElementById('total');
+const checkoutBtn = document.getElementById('checkout');
 
-function removeFromCart(productName) {
-    const index = cart.findIndex((item) => item.name === productName);
-    if (index !== -1) {
-        cart.splice(index, 1);
-    }
-    renderCart();
-}
-
-function clearCart() {
-    cart.length = 0;
-    renderCart();
-}
-
-function buildOrderText() {
-    if (cart.length === 0) return '';
-
-    const grouped = {};
-
-    cart.forEach((item) => {
-        if (!grouped[item.name]) {
-            grouped[item.name] = { name: item.name, quantity: 0, price: item.price };
-        }
-        grouped[item.name].quantity += 1;
-    });
-
-    const lines = Object.values(grouped).map(
-        (item) => `${item.name} — ${item.quantity} шт. (${item.quantity * item.price} сом)`
-    );
-
-    const total = cart.reduce((sum, item) => sum + item.price, 0);
-
-    return `Новый заказ:\n${lines.join('\n')}\n\nИтого: ${total} сом`;
+function renderProducts() {
+    productsEl.innerHTML = products.map(product => `
+        <div class="card">
+            <div class="product-top">
+                <h2>${product.name}</h2>
+                <span>$${product.price}</span>
+            </div>
+            <p>${product.desc}</p>
+            <button data-id="${product.id}">Купить</button>
+        </div>
+    `).join('');
 }
 
 function renderCart() {
-    const cartItems = document.getElementById('cart-items');
-    const cartTotal = document.getElementById('cart-total');
-    const cartCount = document.getElementById('cart-count');
-
-    if (!cartItems || !cartTotal || !cartCount) return;
-
     if (cart.length === 0) {
-        cartItems.innerHTML = '<li class="empty-cart">Пока пусто</li>';
-        cartTotal.textContent = '0 сом';
-        cartCount.textContent = '0';
+        cartItemsEl.innerHTML = '<li>Корзина пуста</li>';
+        totalEl.textContent = '$0';
         return;
     }
 
     const grouped = {};
-
-    cart.forEach((item) => {
-        if (!grouped[item.name]) {
-            grouped[item.name] = { name: item.name, quantity: 0, price: item.price };
+    cart.forEach(item => {
+        if (!grouped[item.id]) {
+            grouped[item.id] = { ...item, qty: 0 };
         }
-        grouped[item.name].quantity += 1;
+        grouped[item.id].qty += 1;
     });
 
     const items = Object.values(grouped);
+    cartItemsEl.innerHTML = items.map(item => `
+        <li>${item.name} × ${item.qty} — $${item.price * item.qty}</li>
+    `).join('');
+
     const total = cart.reduce((sum, item) => sum + item.price, 0);
-
-    cartCount.textContent = String(cart.length);
-
-    cartItems.innerHTML = items
-        .map(
-            (item) => `
-                <li class="cart-item">
-                    <span>${item.name} × ${item.quantity}</span>
-                    <div class="cart-item-right">
-                        <strong>${item.quantity * item.price} сом</strong>
-                        <button class="remove-btn" data-name="${item.name}">×</button>
-                    </div>
-                </li>
-            `
-        )
-        .join('');
-
-    cartTotal.textContent = `${total} сом`;
+    totalEl.textContent = `$${total}`;
 }
 
-function checkout() {
+productsEl.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+
+    const productId = Number(button.dataset.id);
+    const product = products.find(item => item.id === productId);
+    if (!product) return;
+
+    cart.push(product);
+    renderCart();
+});
+
+checkoutBtn.addEventListener('click', () => {
     if (cart.length === 0) {
-        alert('Корзина пуста. Добавьте товар сначала.');
+        alert('Корзина пуста');
         return;
     }
 
-    const orderText = encodeURIComponent(buildOrderText());
-    const telegramUsername = 'durgerkingbot';
-    const telegramLink = `https://t.me/${telegramUsername}?text=${orderText}`;
+    const order = {
+        items: cart.map(item => item.name),
+        total: cart.reduce((sum, item) => sum + item.price, 0)
+    };
 
-    window.open(telegramLink, '_blank');
+    if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.sendData(JSON.stringify(order));
+    } else {
+        alert('Заказ: ' + JSON.stringify(order));
+    }
+
     cart.length = 0;
     renderCart();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.buy-btn').forEach((button) => {
-        button.addEventListener('click', () => {
-            addToCart(button.dataset.name, Number(button.dataset.price));
-        });
-    });
-
-    const checkoutButton = document.getElementById('checkout-btn');
-    if (checkoutButton) {
-        checkoutButton.addEventListener('click', checkout);
-    }
-
-    const clearCartButton = document.getElementById('clear-cart-btn');
-    if (clearCartButton) {
-        clearCartButton.addEventListener('click', clearCart);
-    }
-
-    document.getElementById('cart-items')?.addEventListener('click', (event) => {
-        const target = event.target.closest('.remove-btn');
-        if (!target) return;
-        removeFromCart(target.dataset.name);
-    });
 });
+
+renderProducts();
+renderCart();
