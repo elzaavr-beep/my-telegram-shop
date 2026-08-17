@@ -3,53 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой магазин</title>
+    <title>Mini Burger Shop</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-badge">BK</span>
+                <div>
+                    <p class="eyebrow">Fast delivery</p>
+                    <h1>Burger King</h1>
+                </div>
+            </div>
+            <button class="icon-btn">☰</button>
+        </header>
 
-    <h1>🛍️ Мой магазин</h1>
-    <p>Выбери товар:</p>
+        <section class="promo">
+            <div>
+                <p class="promo-label">Супер предложение</p>
+                <h2>Комбо на 2</h2>
+            </div>
+            <span class="promo-price">990 сом</span>
+        </section>
 
-    <div class="products">
+        <section class="catalog">
+            <div class="section-head">
+                <h3>Меню</h3>
+                <span>3 товара</span>
+            </div>
 
-        <div class="product">
-            <h2>Мур</h2>
-            <p>3900 сом</p>
-            <button class="buy-btn" data-name="Мур" data-price="3900">
-                Купить
-            </button>
-        </div>
+            <div class="products">
+                <article class="product">
+                    <div class="product-icon">🍔</div>
+                    <h2>Whopper</h2>
+                    <p class="desc">Горячий бургер с курицей</p>
+                    <div class="product-row">
+                        <span class="price">3900 сом</span>
+                        <button class="buy-btn" data-name="Whopper" data-price="3900">+ В корзину</button>
+                    </div>
+                </article>
 
-        <div class="product">
-            <h2>Гав</h2>
-            <p>3200 сом</p>
-            <button class="buy-btn" data-name="Гав" data-price="3200">
-                Купить
-            </button>
-        </div>
+                <article class="product">
+                    <div class="product-icon">🍟</div>
+                    <h2>Фри</h2>
+                    <p class="desc">Хрустящий картофель</p>
+                    <div class="product-row">
+                        <span class="price">3200 сом</span>
+                        <button class="buy-btn" data-name="Фри" data-price="3200">+ В корзину</button>
+                    </div>
+                </article>
 
-        <div class="product">
-            <h2>Кря</h2>
-            <p>4100 сом</p>
-            <button class="buy-btn" data-name="Кря" data-price="4100">
-                Купить
-            </button>
-        </div>
+                <article class="product">
+                    <div class="product-icon">🥤</div>
+                    <h2>Лимонад</h2>
+                    <p class="desc">Освежающий напиток</p>
+                    <div class="product-row">
+                        <span class="price">4100 сом</span>
+                        <button class="buy-btn" data-name="Лимонад" data-price="4100">+ В корзину</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-    </div>
+        <aside class="cart">
+            <div class="cart-header">
+                <h3>Корзина</h3>
+                <span id="cart-count">0</span>
+            </div>
 
-    <div class="cart">
-        <h3>Корзина</h3>
-        <ul id="cart-items">
-            <li>Корзина пуста</li>
-        </ul>
-        <p id="cart-total">Итого: 0 сом</p>
-        <button id="checkout-btn">Оформить заказ</button>
+            <ul id="cart-items">
+                <li class="empty-cart">Пока пусто</li>
+            </ul>
+
+            <div class="total-row">
+                <span>Итого</span>
+                <strong id="cart-total">0 сом</strong>
+            </div>
+
+            <div class="cart-actions">
+                <button id="clear-cart-btn" class="secondary-btn">Очистить</button>
+                <button id="checkout-btn">Заказать</button>
+            </div>
+        </aside>
     </div>
 
     <script src="app.js"></script>
-
 </body>
 </html>
