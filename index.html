@@ -17,7 +17,7 @@
         <div class="product">
             <h2>Мур</h2>
             <p>3900 сом</p>
-            <button onclick="buyProduct('Мур', 3900)">
+            <button class="buy-btn" data-name="Мур" data-price="3900">
                 Купить
             </button>
         </div>
@@ -25,7 +25,7 @@
         <div class="product">
             <h2>Гав</h2>
             <p>3200 сом</p>
-            <button onclick="buyProduct('Гав', 3200)">
+            <button class="buy-btn" data-name="Гав" data-price="3200">
                 Купить
             </button>
         </div>
@@ -33,11 +33,20 @@
         <div class="product">
             <h2>Кря</h2>
             <p>4100 сом</p>
-            <button onclick="buyProduct('Кря', 4100)">
+            <button class="buy-btn" data-name="Кря" data-price="4100">
                 Купить
             </button>
         </div>
 
+    </div>
+
+    <div class="cart">
+        <h3>Корзина</h3>
+        <ul id="cart-items">
+            <li>Корзина пуста</li>
+        </ul>
+        <p id="cart-total">Итого: 0 сом</p>
+        <button id="checkout-btn">Оформить заказ</button>
     </div>
 
     <script src="app.js"></script>
